@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="0000001" author="erikamarrazzo">
+        <createTable tableName="customer_order">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="order_number" type="varchar(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="create_date_time" type="datetime" />
+            <column name="last_modified_date_time" type="datetime" />
+            <column name="total_products_quantity" type="bigint" />
+            <column name="total_amount" type="DECIMAL(10, 2)" />
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

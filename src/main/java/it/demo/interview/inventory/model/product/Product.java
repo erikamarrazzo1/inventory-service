@@ -1,0 +1,37 @@
+package it.demo.interview.inventory.model.product;
+
+import it.demo.interview.inventory.model.customerorderproduct.CustomerOrderProduct;
+import it.demo.interview.inventory.model.productcategory.ProductCategory;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+import java.io.Serializable;
+import java.util.Set;
+
+@Entity
+@Table(name = "product")
+@Getter
+@Setter
+@ToString(onlyExplicitlyIncluded = true)
+public class Product implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @ToString.Include
+    private String name;
+
+    @ToString.Include
+    private String productNumber;
+
+    @ManyToOne
+    @JoinColumn(name = "product_category_id")
+    private ProductCategory productCategory;
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<CustomerOrderProduct> customerOrderProducts;
+}

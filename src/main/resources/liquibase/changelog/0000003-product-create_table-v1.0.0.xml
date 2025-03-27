@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="0000003-1" author="erikamarrazzo">
+        <createTable tableName="product">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_number" type="varchar(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="created_date_time" type="datetime" />
+            <column name="name" type="varchar(255)" />
+            <column name="amount" type="DECIMAL(10, 2)" />
+            <column name="product_category_id" type="bigint" />
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="product"
+                baseColumnNames="product_category_id"
+                constraintName="fk1_product__product_category"
+                referencedTableName="product_category"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="0000003-2" author="tuo_nome" context="load-data">
+        <loadData
+                file="liquibase/data/product_data.csv"
+                tableName="product"
+        >
+        </loadData>
+    </changeSet>
+
+</databaseChangeLog>

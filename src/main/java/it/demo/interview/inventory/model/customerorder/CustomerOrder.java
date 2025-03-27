@@ -1,0 +1,44 @@
+package it.demo.interview.inventory.model.customerorder;
+
+import it.demo.interview.inventory.model.customerorderproduct.CustomerOrderProduct;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Getter
+@Setter
+@ToString(onlyExplicitlyIncluded = true)
+@Entity
+@Table(name = "customer_order")
+public class CustomerOrder implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @ToString.Include
+    @Column(nullable = false, unique = true)
+    private String orderNumber;
+
+    @ToString.Include
+    private LocalDateTime createDateTime;
+
+    private LocalDateTime lastModifiedDateTime;
+
+    @ToString.Include
+    private Long totalProductsQuantity;
+
+    @ToString.Include
+    private BigDecimal totalAmount;
+
+    @OneToMany(mappedBy = "customerOrder", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CustomerOrderProduct> customerOrderProducts;
+
+}

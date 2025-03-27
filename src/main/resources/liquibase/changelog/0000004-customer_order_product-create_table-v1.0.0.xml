@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="0000004-1" author="erikamarrazzo">
+        <createTable tableName="customer_order_product">
+            <column name="customer_order_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="int"/>
+            <column name="total_amount" type="decimal(10,2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="0000004-2" author="erikamarrazzo">
+        <addPrimaryKey
+                columnNames="customer_order_id, product_id"
+                tableName="customer_order_product"
+                constraintName="pk_customer_order_product"/>
+    </changeSet>
+
+    <changeSet id="0000004-3" author="erikamarrazzo">
+        <addForeignKeyConstraint
+                baseTableName="customer_order_product"
+                baseColumnNames="customer_order_id"
+                constraintName="fk1_order_product__customer_order"
+                referencedTableName="customer_order"
+                referencedColumnNames="id"/>
+    </changeSet>
+    <changeSet id="0000004-4" author="erikamarrazzo">
+        <addForeignKeyConstraint
+                baseTableName="customer_order_product"
+                baseColumnNames="product_id"
+                constraintName="fk2_order_product__product"
+                referencedTableName="product"
+                referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,7 @@
+${AnsiColor.BRIGHT_CYAN}▗▄▄▄▖▄▄▄▄  ▄   ▄ ▗▞▀▚▖▄▄▄▄     ■   ▄▄▄   ▄▄▄ ▄   ▄      ▗▄▄▖▗▞▀▚▖ ▄▄▄ ▄  ▄  ▄ ▗▞▀▘▗▞▀▚▖
+${AnsiColor.BRIGHT_CYAN}  █  █   █ █   █ ▐▛▀▀▘█   █ ▗▄▟▙▄▖█   █ █    █   █     ▐▌   ▐▛▀▀▘█    █  █  ▄ ▝▚▄▖▐▛▀▀▘
+${AnsiColor.BRIGHT_CYAN}  █  █   █  ▀▄▀  ▝▚▄▄▖█   █   ▐▌  ▀▄▄▄▀ █     ▀▀▀█      ▝▀▚▖▝▚▄▄▖█     ▀▄▀  █     ▝▚▄▄▖
+${AnsiColor.BRIGHT_CYAN}▗▄█▄▖                         ▐▌             ▄   █     ▗▄▄▞▘                █
+${AnsiColor.BRIGHT_CYAN}                              ▐▌              ▀▀▀
+
+${AnsiColor.BRIGHT_WHITE}Powered by Spring Boot ${AnsiColor.BRIGHT_CYAN}${spring-boot.version}${AnsiColor.BRIGHT_WHITE}
