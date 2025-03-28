@@ -22,4 +22,10 @@ public class ProductCategoryMapper {
         productCategoryDto.setDescription(productCategory.getDescription());
         return productCategoryDto;
     }
+
+    public ProductCategoryDto partialUpdate(ProductCategoryDto productCategoryDto, ProductCategory productCategory) {
+        productCategory.setName(productCategoryDto.getName());
+        productCategory.setDescription(productCategoryDto.getDescription());
+        return productCategoryDto;
+    }
 }

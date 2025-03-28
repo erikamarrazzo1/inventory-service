@@ -8,6 +8,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Set;
 
 @Entity
@@ -27,6 +28,9 @@ public class Product implements Serializable {
 
     @ToString.Include
     private String productNumber;
+
+    @ToString.Include
+    private BigDecimal amount;
 
     @ManyToOne
     @JoinColumn(name = "product_category_id")

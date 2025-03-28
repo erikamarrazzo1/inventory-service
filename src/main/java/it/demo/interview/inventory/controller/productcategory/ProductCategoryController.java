@@ -49,7 +49,7 @@ public class ProductCategoryController {
     })
     @GetMapping(value = "/{id}")
     public ResponseEntity<ProductCategoryDto> getProductCategory(@PathVariable Long id) {
-        Optional<ProductCategoryDto> result = productCategoryService.getProductCategoryById(id);
+        Optional<ProductCategoryDto> result = productCategoryService.getById(id);
         return result.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -61,7 +61,7 @@ public class ProductCategoryController {
     })
     @GetMapping
     public ResponseEntity<List<ProductCategoryDto>> getAllProductCategories() {
-        List<ProductCategoryDto> result = productCategoryService.getAllProductCategory();
+        List<ProductCategoryDto> result = productCategoryService.getAll();
         return ok().body(result);
     }
 
@@ -74,7 +74,7 @@ public class ProductCategoryController {
     })
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<Void> deleteProductCategory(@PathVariable Long id) {
-        productCategoryService.deleteProductCategoryById(id);
+        productCategoryService.deleteById(id);
         return noContent().build();
     }
 }

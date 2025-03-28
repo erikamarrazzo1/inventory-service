@@ -4,7 +4,6 @@ import it.demo.interview.inventory.model.productcategory.ProductCategory;
 import it.demo.interview.inventory.model.productcategory.dto.ProductCategoryDto;
 import it.demo.interview.inventory.model.productcategory.mapper.ProductCategoryMapper;
 import it.demo.interview.inventory.repository.productcategory.ProductCategoryRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,16 +28,16 @@ public class ProductCategoryService {
         return productCategoryMapper.toDto(productCategory);
     }
 
-    public Optional<ProductCategoryDto> getProductCategoryById(Long id) {
+    public Optional<ProductCategoryDto> getById(Long id) {
         return productCategoryRepository.findById(id).map(productCategoryMapper::toDto);
     }
 
-    public List<ProductCategoryDto> getAllProductCategory() {
+    public List<ProductCategoryDto> getAll() {
         List<ProductCategory> productCategoryList = productCategoryRepository.findAll();
         return productCategoryList.stream().map(productCategoryMapper::toDto).collect(Collectors.toList());
     }
 
-    public void deleteProductCategoryById(Long id) {
+    public void deleteById(Long id) {
         productCategoryRepository.deleteById(id);
     }
 }

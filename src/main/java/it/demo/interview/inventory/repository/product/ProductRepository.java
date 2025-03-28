@@ -9,8 +9,6 @@ import java.util.Optional;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
-
     Optional<Product> findByProductNumber(String productNumber);
-    List<Product> findAllByProductCategoryName(String name);
-    List<Product> findByProductCategoryId(long id);
+    List<Product> findAllByProductCategoryId(Long productCategoryId);
 }

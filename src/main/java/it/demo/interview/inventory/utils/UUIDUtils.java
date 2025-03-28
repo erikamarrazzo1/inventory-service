@@ -4,8 +4,8 @@ import java.util.UUID;
 
 public class UUIDUtils {
 
-    public static String generateOrderNumber() {
-        return UUID.randomUUID().toString().replaceAll("-", "").substring(0, 12).toUpperCase();
+    public static String generateID(int length) {
+        return UUID.randomUUID().toString().replaceAll("-", "").substring(0, length).toUpperCase();
     }
 
 }

@@ -7,6 +7,7 @@ import it.demo.interview.inventory.model.customerorderproduct.CustomerOrderProdu
 import it.demo.interview.inventory.model.product.Product;
 import it.demo.interview.inventory.model.product.dto.ProductDto;
 import it.demo.interview.inventory.utils.UUIDUtils;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -16,9 +17,11 @@ import java.util.List;
 @Component
 public class CustomerOrderMapper {
 
+    private final static int ORDER_NUMBER_LENGTH = 12;
+
     public CustomerOrder createCustomerOrderEntity(List<ProductDto> orderedProducts) {
         CustomerOrder customerOrder = new CustomerOrder();
-        customerOrder.setOrderNumber(UUIDUtils.generateOrderNumber());
+        customerOrder.setOrderNumber(UUIDUtils.generateID(ORDER_NUMBER_LENGTH));
 
         BigDecimal totalAmount = orderedProducts.stream()
                 .map(ProductDto::getAmount)
@@ -54,12 +57,8 @@ public class CustomerOrderMapper {
     }
 
     public CustomerOrder partialUpdate(CustomerOrderDto dto, CustomerOrder entity) {
-        CustomerOrder partialUpdateCustomerOrder = new CustomerOrder();
-        partialUpdateCustomerOrder.setId(entity.getId());
-        partialUpdateCustomerOrder.setOrderNumber(entity.getOrderNumber());
-
-        partialUpdateCustomerOrder.setTotalProductsQuantity(dto.getTotalProductsQuantity());
-        partialUpdateCustomerOrder.setTotalAmount(dto.getTotalAmount());
+        entity.setTotalProductsQuantity(dto.getTotalProductsQuantity());
+        entity.setTotalAmount(dto.getTotalAmount());
 
         List<CustomerOrderProduct> partialUpdateCustomerOrderProducts = new ArrayList<>();
         for (CustomerOrderDto.ProductDto productDto : dto.getProducts()) {
@@ -69,8 +68,8 @@ public class CustomerOrderMapper {
             partialUpdateCustomerOrderProducts.add(customerOrderProduct);
         }
 
-        partialUpdateCustomerOrder.setCustomerOrderProducts(partialUpdateCustomerOrderProducts);
-        return partialUpdateCustomerOrder;
+        entity.setCustomerOrderProducts(partialUpdateCustomerOrderProducts);
+        return entity;
     }
 
     public CustomerOrderDto toDto(CustomerOrder customerOrder) {
