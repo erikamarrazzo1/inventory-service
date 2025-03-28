@@ -15,7 +15,7 @@ public class CustomerOrderIndexMapper {
         CustomerOrderIndex customerOrderIndex = new CustomerOrderIndex();
 
         customerOrderIndex.setOrderNumber(customerOrder.getOrderNumber());
-        customerOrderIndex.setCreateDateTime(customerOrder.getCreateDateTime());
+        //customerOrderIndex.setCreateDateTime(customerOrder.getCreateDateTime());
         customerOrderIndex.setTotalProductsQuantity(customerOrder.getTotalProductsQuantity());
         customerOrderIndex.setTotalAmount(customerOrder.getTotalAmount());
 

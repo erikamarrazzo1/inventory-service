@@ -3,7 +3,7 @@ package it.demo.interview.inventory.model.customerorder;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -17,9 +17,11 @@ public class CustomerOrderIndex {
     @Id
     private String orderNumber;
 
-    private LocalDateTime createDateTime;
+    // @Field(type = FieldType.Date, format = DateFormat.epoch_millis)
+    //private LocalDateTime createDateTime;
 
-    private LocalDateTime lastModifiedDateTime;
+    //@Field(type = FieldType.Date, format = DateFormat.epoch_millis)
+    //private LocalDateTime lastModifiedDateTime;
 
     private Long totalProductsQuantity;
 
