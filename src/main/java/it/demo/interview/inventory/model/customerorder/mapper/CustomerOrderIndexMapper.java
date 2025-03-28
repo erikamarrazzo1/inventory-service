@@ -2,9 +2,11 @@ package it.demo.interview.inventory.model.customerorder.mapper;
 
 import it.demo.interview.inventory.model.customerorder.CustomerOrder;
 import it.demo.interview.inventory.model.customerorder.CustomerOrderIndex;
+import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
 import it.demo.interview.inventory.model.customerorderproduct.CustomerOrderProduct;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +17,7 @@ public class CustomerOrderIndexMapper {
         CustomerOrderIndex customerOrderIndex = new CustomerOrderIndex();
 
         customerOrderIndex.setOrderNumber(customerOrder.getOrderNumber());
-        //customerOrderIndex.setCreateDateTime(customerOrder.getCreateDateTime());
+        customerOrderIndex.setCreateDate(LocalDate.from(customerOrder.getCreateDateTime()));
         customerOrderIndex.setTotalProductsQuantity(customerOrder.getTotalProductsQuantity());
         customerOrderIndex.setTotalAmount(customerOrder.getTotalAmount());
 
@@ -25,10 +27,31 @@ public class CustomerOrderIndexMapper {
         return customerOrderIndex;
     }
 
+    public CustomerOrderDto toCustomerOrderDto(CustomerOrderIndex index) {
+        CustomerOrderDto customerOrderDto = new CustomerOrderDto();
+        customerOrderDto.setOrderNumber(index.getOrderNumber());
+        customerOrderDto.setOrderCreatedAt(index.getCreateDate().atStartOfDay());
+        customerOrderDto.setTotalProductsQuantity(index.getTotalProductsQuantity());
+        customerOrderDto.setTotalAmount(index.getTotalAmount());
+
+        List<CustomerOrderDto.ProductDto> productDtos = new ArrayList<>();
+        for (CustomerOrderIndex.ProductIndex productIndex : index.getProducts()) {
+            CustomerOrderDto.ProductDto productDto = new CustomerOrderDto.ProductDto();
+            productDto.setProductId(productIndex.getId());
+            productDto.setProductName(productIndex.getProductName());
+            productDto.setQuantity(productIndex.getQuantity());
+            productDtos.add(productDto);
+        }
+
+        customerOrderDto.setProducts(productDtos);
+        return customerOrderDto;
+    }
+
     private static List<CustomerOrderIndex.ProductIndex> toProductsIndex(CustomerOrder customerOrder) {
         List<CustomerOrderIndex.ProductIndex> productIndexes = new ArrayList<>();
         for (CustomerOrderProduct customerOrderProduct : customerOrder.getCustomerOrderProducts()) {
             CustomerOrderIndex.ProductIndex productIndex = new CustomerOrderIndex.ProductIndex();
+            productIndex.setId(customerOrderProduct.getProduct().getId());
             productIndex.setProductNumber(customerOrderProduct.getProduct().getProductNumber());
             productIndex.setProductName(customerOrderProduct.getProduct().getName());
             productIndex.setQuantity(customerOrderProduct.getQuantity());

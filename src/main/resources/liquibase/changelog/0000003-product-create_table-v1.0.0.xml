@@ -37,4 +37,10 @@
         </loadData>
     </changeSet>
 
+    <changeSet id="0000003-3" author="erikamarrazzo">
+        <createIndex indexName="idx_product_number" tableName="product">
+            <column name="product_number"/>
+        </createIndex>
+    </changeSet>
+
 </databaseChangeLog>

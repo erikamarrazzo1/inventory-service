@@ -30,8 +30,7 @@ public class ProductCategoryService {
     }
 
     public Optional<ProductCategoryDto> getProductCategoryById(Long id) {
-        Optional<ProductCategory> productCategory = productCategoryRepository.findById(id);
-        return productCategory.map(productCategoryMapper::toDto);
+        return productCategoryRepository.findById(id).map(productCategoryMapper::toDto);
     }
 
     public List<ProductCategoryDto> getAllProductCategory() {

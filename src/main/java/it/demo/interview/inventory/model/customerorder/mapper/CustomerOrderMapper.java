@@ -53,6 +53,26 @@ public class CustomerOrderMapper {
         return customerOrder;
     }
 
+    public CustomerOrder partialUpdate(CustomerOrderDto dto, CustomerOrder entity) {
+        CustomerOrder partialUpdateCustomerOrder = new CustomerOrder();
+        partialUpdateCustomerOrder.setId(entity.getId());
+        partialUpdateCustomerOrder.setOrderNumber(entity.getOrderNumber());
+
+        partialUpdateCustomerOrder.setTotalProductsQuantity(dto.getTotalProductsQuantity());
+        partialUpdateCustomerOrder.setTotalAmount(dto.getTotalAmount());
+
+        List<CustomerOrderProduct> partialUpdateCustomerOrderProducts = new ArrayList<>();
+        for (CustomerOrderDto.ProductDto productDto : dto.getProducts()) {
+            CustomerOrderProduct customerOrderProduct = new CustomerOrderProduct();
+            customerOrderProduct.setQuantity(productDto.getQuantity());
+            customerOrderProduct.setTotalAmount(dto.getTotalAmount());
+            partialUpdateCustomerOrderProducts.add(customerOrderProduct);
+        }
+
+        partialUpdateCustomerOrder.setCustomerOrderProducts(partialUpdateCustomerOrderProducts);
+        return partialUpdateCustomerOrder;
+    }
+
     public CustomerOrderDto toDto(CustomerOrder customerOrder) {
         CustomerOrderDto customerOrderDto = new CustomerOrderDto();
         customerOrderDto.setOrderNumber(customerOrder.getOrderNumber());

@@ -6,22 +6,18 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.*;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 @Getter
 @Setter
-@Document(indexName = "customer_order")
+@Document(indexName = "customer_order_index")
 public class CustomerOrderIndex {
 
-    @Id
     private String orderNumber;
 
-    // @Field(type = FieldType.Date, format = DateFormat.epoch_millis)
-    //private LocalDateTime createDateTime;
-
-    //@Field(type = FieldType.Date, format = DateFormat.epoch_millis)
-    //private LocalDateTime lastModifiedDateTime;
+    @Field(type = FieldType.Date, format = DateFormat.date, pattern = "yyyy-MM-dd")
+    private LocalDate createDate;
 
     private Long totalProductsQuantity;
 
@@ -32,6 +28,8 @@ public class CustomerOrderIndex {
     @Getter
     @Setter
     public static class ProductIndex {
+
+        private Long id;
 
         private String productNumber;
 

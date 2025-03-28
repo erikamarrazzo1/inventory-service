@@ -21,4 +21,10 @@
         </createTable>
     </changeSet>
 
+    <changeSet id="0000001-1" author="erikamarrazzo">
+        <createIndex indexName="idx_customer_order_number" tableName="customer_order">
+            <column name="order_number"/>
+        </createIndex>
+    </changeSet>
+
 </databaseChangeLog>

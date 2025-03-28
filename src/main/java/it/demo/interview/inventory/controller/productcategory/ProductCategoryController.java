@@ -35,7 +35,7 @@ public class ProductCategoryController {
             @ApiResponse(responseCode = "400", description = "Missing body.")
     })
     @PostMapping
-    public ResponseEntity<ProductCategoryDto> create(@RequestBody ProductCategoryDto productCategoryDto) {
+    public ResponseEntity<ProductCategoryDto> createProductCategory(@RequestBody ProductCategoryDto productCategoryDto) {
         ProductCategoryDto result = productCategoryService.save(productCategoryDto);
         return ok().body(result);
     }
@@ -48,7 +48,7 @@ public class ProductCategoryController {
             @ApiResponse(responseCode = "500", description = "Error occurred retrieving ProductCategory.")
     })
     @GetMapping(value = "/{id}")
-    public ResponseEntity<ProductCategoryDto> findById(@PathVariable Long id) {
+    public ResponseEntity<ProductCategoryDto> getProductCategory(@PathVariable Long id) {
         Optional<ProductCategoryDto> result = productCategoryService.getProductCategoryById(id);
         return result.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
@@ -60,7 +60,7 @@ public class ProductCategoryController {
             @ApiResponse(responseCode = "500", description = "Error occurred retrieving list of ProductCategory.")
     })
     @GetMapping
-    public ResponseEntity<List<ProductCategoryDto>> findAll() {
+    public ResponseEntity<List<ProductCategoryDto>> getAllProductCategories() {
         List<ProductCategoryDto> result = productCategoryService.getAllProductCategory();
         return ok().body(result);
     }
@@ -73,7 +73,7 @@ public class ProductCategoryController {
             @ApiResponse(responseCode = "500", description = "Error occurred deleting ProductCategory.")
     })
     @DeleteMapping(value = "/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteProductCategory(@PathVariable Long id) {
         productCategoryService.deleteProductCategoryById(id);
         return noContent().build();
     }
