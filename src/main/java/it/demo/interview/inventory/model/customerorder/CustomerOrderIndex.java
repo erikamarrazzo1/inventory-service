@@ -14,6 +14,7 @@ import java.util.List;
 @Document(indexName = "customer_order_index")
 public class CustomerOrderIndex {
 
+    @Id
     private String orderNumber;
 
     @Field(type = FieldType.Date, format = DateFormat.date, pattern = "yyyy-MM-dd")

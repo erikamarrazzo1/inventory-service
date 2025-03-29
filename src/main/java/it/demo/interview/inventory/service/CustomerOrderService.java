@@ -1,5 +1,6 @@
 package it.demo.interview.inventory.service;
 
+import it.demo.interview.inventory.event.producer.CustomerOrderEventProducer;
 import it.demo.interview.inventory.model.customerorder.CustomerOrder;
 import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
 import it.demo.interview.inventory.model.customerorder.mapper.CustomerOrderMapper;
@@ -21,13 +22,16 @@ public class CustomerOrderService {
     private final CustomerOrderMapper customerOrderMapper;
     private final CustomerOrderRepository customerOrderRepository;
     private final CustomerOrderIndexService customerOrderIndexService;
+    private final CustomerOrderEventProducer customerOrderEventProducer;
 
     public CustomerOrderService(CustomerOrderMapper customerOrderMapper,
                                 CustomerOrderRepository customerOrderRepository,
-                                CustomerOrderIndexService customerOrderIndexService) {
+                                CustomerOrderIndexService customerOrderIndexService,
+                                CustomerOrderEventProducer customerOrderEventProducer) {
         this.customerOrderRepository = customerOrderRepository;
         this.customerOrderMapper = customerOrderMapper;
         this.customerOrderIndexService = customerOrderIndexService;
+        this.customerOrderEventProducer = customerOrderEventProducer;
     }
 
     public CustomerOrder create(List<ProductDto> orderedProducts) {
@@ -64,6 +68,9 @@ public class CustomerOrderService {
         CustomerOrder customerOrder = create(orderedProducts);
         customerOrder = customerOrderMapper.createCustomerOrderProducts(orderedProducts, customerOrder);
         customerOrder = createOrUpdateCustomerOrder(customerOrder);
+
+        CustomerOrderDto customerOrderDto = customerOrderMapper.toDto(customerOrder);
+        customerOrderEventProducer.sendCustomerOrderCreate(customerOrderDto);
         log.info("Order with number {} saved in database successfully.", customerOrder.getOrderNumber());
 
         log.info("Indexing order with number {} on elasticsearch...", customerOrder.getOrderNumber());

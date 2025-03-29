@@ -22,3 +22,15 @@ spring:
     uris: http://localhost:9200
     username: elastic
     password: elasticdemo
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: rabbit
+    password: rabbitdemo
+
+logging:
+  level:
+    org.springframework.amqp.rabbit: DEBUG
+    org.springframework.amqp: DEBUG
+    org.springframework.retry: DEBUG
+    org.springframework.transaction: DEBUG
