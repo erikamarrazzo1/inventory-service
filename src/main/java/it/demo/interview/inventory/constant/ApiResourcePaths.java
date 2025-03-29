@@ -7,13 +7,13 @@ public interface ApiResourcePaths {
 
     String SEARCH = "/search";
 
-    // Orders
-    String CUSTOMER_ORDERS = BASE_PATH_V1 + "/customer-orders";
+    // Customer Orders
+    String CUSTOMER_ORDERS_V1 = BASE_PATH_V1 + "/customer-orders";
 
     // Products
-    String PRODUCTS = BASE_PATH_V1 + "/products";
+    String PRODUCTS_V1 = BASE_PATH_V1 + "/products";
 
     // Product Categories
-    String PRODUCT_CATEGORIES = BASE_PATH_V1 + "/product-categories";
+    String PRODUCT_CATEGORIES_V1 = BASE_PATH_V1 + "/product-categories";
 
 }

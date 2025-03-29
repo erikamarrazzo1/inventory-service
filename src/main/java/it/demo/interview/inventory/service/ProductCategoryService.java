@@ -3,7 +3,7 @@ package it.demo.interview.inventory.service;
 import it.demo.interview.inventory.model.productcategory.ProductCategory;
 import it.demo.interview.inventory.model.productcategory.dto.ProductCategoryDto;
 import it.demo.interview.inventory.model.productcategory.mapper.ProductCategoryMapper;
-import it.demo.interview.inventory.repository.productcategory.ProductCategoryRepository;
+import it.demo.interview.inventory.repository.ProductCategoryRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

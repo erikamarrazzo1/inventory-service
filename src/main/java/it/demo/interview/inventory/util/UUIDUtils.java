@@ -1,4 +1,4 @@
-package it.demo.interview.inventory.utils;
+package it.demo.interview.inventory.util;
 
 import java.util.UUID;
 

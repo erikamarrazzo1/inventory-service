@@ -36,4 +36,16 @@ public class CustomerOrderProduct implements Serializable {
 
     private BigDecimal totalAmount;
 
+    public Long getProductAvailableStock() {
+        return product.getAvailableStock();
+    }
+
+    public String getProductNumber() {
+        return product.getProductNumber();
+    }
+
+    public String getCustomerOrderNumber() {
+        return customerOrder.getOrderNumber();
+    }
+
 }

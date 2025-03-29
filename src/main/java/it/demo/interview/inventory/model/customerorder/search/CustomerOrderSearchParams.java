@@ -23,6 +23,9 @@ public class CustomerOrderSearchParams {
     @Schema(description = "Value of page requested.", example = "0")
     private int page;
 
+    @Schema(description = "Number of order.", example = "F930C8FEC28B")
+    private String status;
+
     @Schema(description = "Number of elements in the page requested.", example = "10")
     private int size;
 }

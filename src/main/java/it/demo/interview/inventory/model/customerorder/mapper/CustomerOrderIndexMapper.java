@@ -20,6 +20,7 @@ public class CustomerOrderIndexMapper {
         customerOrderIndex.setCreateDate(LocalDate.from(customerOrder.getCreateDateTime()));
         customerOrderIndex.setTotalProductsQuantity(customerOrder.getTotalProductsQuantity());
         customerOrderIndex.setTotalAmount(customerOrder.getTotalAmount());
+        customerOrderIndex.setStatus(customerOrder.getStatus().name());
 
         List<CustomerOrderIndex.ProductIndex> productIndexes = toProductsIndex(customerOrder);
 
@@ -33,12 +34,15 @@ public class CustomerOrderIndexMapper {
         customerOrderDto.setOrderCreatedAt(index.getCreateDate().atStartOfDay());
         customerOrderDto.setTotalProductsQuantity(index.getTotalProductsQuantity());
         customerOrderDto.setTotalAmount(index.getTotalAmount());
+        customerOrderDto.setStatus(index.getStatus());
 
         List<CustomerOrderDto.ProductDto> productDtos = new ArrayList<>();
         for (CustomerOrderIndex.ProductIndex productIndex : index.getProducts()) {
             CustomerOrderDto.ProductDto productDto = new CustomerOrderDto.ProductDto();
             productDto.setProductId(productIndex.getId());
             productDto.setProductName(productIndex.getProductName());
+            productDto.setTotalAmount(productIndex.getTotalAmount());
+            productDto.setProductNumber(productIndex.getProductNumber());
             productDto.setQuantity(productIndex.getQuantity());
             productDtos.add(productDto);
         }

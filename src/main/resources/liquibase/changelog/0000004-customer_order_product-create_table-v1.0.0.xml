@@ -29,7 +29,7 @@
         <addForeignKeyConstraint
                 baseTableName="customer_order_product"
                 baseColumnNames="customer_order_id"
-                constraintName="fk1_order_product__customer_order"
+                constraintName="fk1_order_product_customer_order"
                 referencedTableName="customer_order"
                 referencedColumnNames="id"/>
     </changeSet>
@@ -37,7 +37,7 @@
         <addForeignKeyConstraint
                 baseTableName="customer_order_product"
                 baseColumnNames="product_id"
-                constraintName="fk2_order_product__product"
+                constraintName="fk2_order_product_product"
                 referencedTableName="product"
                 referencedColumnNames="id"/>
     </changeSet>

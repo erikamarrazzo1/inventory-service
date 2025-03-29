@@ -1,11 +1,11 @@
 package it.demo.interview.inventory.event.consumer;
 
-import org.springframework.amqp.core.Message;
+import it.demo.interview.inventory.event.message.CustomerOrderEventMessage;
+import it.demo.interview.inventory.exception.ProductStockNotAvailableException;
+import it.demo.interview.inventory.service.CustomerOrderProductService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
-
-import java.io.IOException;
 
 import static it.demo.interview.inventory.config.EventExchangeConfig.CUSTOMER_ORDERS_QUEUE;
 
@@ -13,14 +13,21 @@ import static it.demo.interview.inventory.config.EventExchangeConfig.CUSTOMER_OR
 @Slf4j
 public class CustomerOrderEventConsumer {
 
+    private final CustomerOrderProductService customerOrderProductService;
+
+    public CustomerOrderEventConsumer(CustomerOrderProductService customerOrderProductService) {
+        this.customerOrderProductService = customerOrderProductService;
+    }
+
     @RabbitListener(queues = CUSTOMER_ORDERS_QUEUE)
-    public void receiveOrder(Message message) throws IOException {
-        try {
-            log.error("Errore nell'elaborazione di! Trigger retry...");
-            throw new RuntimeException("Errore nel messaggio!");
-        } catch (Exception e) {
-            log.error("Errore nell'elaborazione, rilancio l'eccezione per il retry", e);
-            throw e;
+    public void receiveCustomerOrderCreated(CustomerOrderEventMessage message) {
+        boolean customerOrderFinalized =
+                customerOrderProductService.processCustomerOrder(message.getOrderNumber());
+
+        if (!customerOrderFinalized) {
+            throw new ProductStockNotAvailableException("The customer order " + message.getOrderNumber() + " cannot be finalized.");
         }
     }
+
+
 }

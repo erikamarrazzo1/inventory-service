@@ -17,19 +17,20 @@
             <column name="created_date_time" type="datetime" />
             <column name="name" type="varchar(255)" />
             <column name="amount" type="DECIMAL(10, 2)" />
+            <column name="available_stock" type="bigint" />
             <column name="product_category_id" type="bigint" />
         </createTable>
 
         <addForeignKeyConstraint
                 baseTableName="product"
                 baseColumnNames="product_category_id"
-                constraintName="fk1_product__product_category"
+                constraintName="fk1_product_product_category"
                 referencedTableName="product_category"
                 referencedColumnNames="id"
                 onDelete="CASCADE"/>
     </changeSet>
 
-    <changeSet id="0000003-2" author="tuo_nome" context="load-data">
+    <changeSet id="0000003-2" author="erikamarrazzo" context="load-data">
         <loadData
                 file="liquibase/data/product_data.csv"
                 tableName="product"
@@ -38,7 +39,7 @@
     </changeSet>
 
     <changeSet id="0000003-3" author="erikamarrazzo">
-        <createIndex indexName="idx_product_number" tableName="product">
+        <createIndex indexName="idx_product_number_1" tableName="product">
             <column name="product_number"/>
         </createIndex>
     </changeSet>

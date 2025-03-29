@@ -20,6 +20,8 @@ public class CustomerOrderDto {
 
     private BigDecimal totalAmount;
 
+    private String status;
+
     private List<ProductDto> products;
 
     @Getter

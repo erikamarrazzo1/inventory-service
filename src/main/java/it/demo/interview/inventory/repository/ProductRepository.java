@@ -1,4 +1,4 @@
-package it.demo.interview.inventory.repository.product;
+package it.demo.interview.inventory.repository;
 
 import it.demo.interview.inventory.model.product.Product;
 import org.springframework.data.jpa.repository.JpaRepository;

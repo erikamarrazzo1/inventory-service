@@ -6,7 +6,7 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <changeSet id="0000001" author="erikamarrazzo">
+    <changeSet id="0000001-1" author="erikamarrazzo">
         <createTable tableName="customer_order">
             <column name="id" type="bigint" autoIncrement="true">
                 <constraints primaryKey="true" nullable="false"/>
@@ -16,13 +16,14 @@
             </column>
             <column name="create_date_time" type="datetime" />
             <column name="last_modified_date_time" type="datetime" />
+            <column name="status" type="varchar(128)" />
             <column name="total_products_quantity" type="bigint" />
             <column name="total_amount" type="DECIMAL(10, 2)" />
         </createTable>
     </changeSet>
 
-    <changeSet id="0000001-1" author="erikamarrazzo">
-        <createIndex indexName="idx_customer_order_number" tableName="customer_order">
+    <changeSet id="0000001-2" author="erikamarrazzo">
+        <createIndex indexName="idx_order_number_1" tableName="customer_order">
             <column name="order_number"/>
         </createIndex>
     </changeSet>

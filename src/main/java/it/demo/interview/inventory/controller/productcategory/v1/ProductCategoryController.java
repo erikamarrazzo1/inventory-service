@@ -1,4 +1,4 @@
-package it.demo.interview.inventory.controller.productcategory;
+package it.demo.interview.inventory.controller.productcategory.v1;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -19,7 +19,7 @@ import static org.springframework.http.ResponseEntity.*;
 @Tag(name = "Product Categories API")
 @Slf4j
 @RestController
-@RequestMapping(ApiResourcePaths.PRODUCT_CATEGORIES)
+@RequestMapping(ApiResourcePaths.PRODUCT_CATEGORIES_V1)
 public class ProductCategoryController {
 
     private final ProductCategoryService productCategoryService;

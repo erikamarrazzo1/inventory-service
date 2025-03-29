@@ -16,9 +16,9 @@ import org.springframework.retry.support.RetryTemplate;
 public class RabbitTemplateConfig {
 
     public static final int RETRY_MAX_ATTEMPTS = 3;
-    public static final long BACKOFF_RETRY_INITIAL_INTERVAL = 2000;
+    public static final long BACKOFF_RETRY_INITIAL_INTERVAL = 1000; // 60000
     public static final double BACKOFF_RETRY_MULTIPLIER_INTERVAL = 2.0;
-    public static final long BACKOFF_RETRY_MAX_INTERVAL = 10000;
+    public static final long BACKOFF_RETRY_MAX_INTERVAL = 10000; // 300000
 
     @Bean
     public Jackson2JsonMessageConverter jackson2JsonMessageConverter() {
@@ -29,6 +29,7 @@ public class RabbitTemplateConfig {
     public SimpleRabbitListenerContainerFactory rabbitListenerContainerFactory(ConnectionFactory connectionFactory) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         factory.setConnectionFactory(connectionFactory);
+        factory.setMessageConverter(jackson2JsonMessageConverter());
 
         factory.setAdviceChain(RetryInterceptorBuilder
                 .stateless()
@@ -38,6 +39,11 @@ public class RabbitTemplateConfig {
 
         factory.setAcknowledgeMode(AcknowledgeMode.AUTO);
         factory.setDefaultRequeueRejected(false);
+
+        // setting message processing to one at a time to avoid concurrent processing
+        factory.setConcurrentConsumers(1);
+        factory.setMaxConcurrentConsumers(1);
+        factory.setPrefetchCount(1);
 
         return factory;
     }

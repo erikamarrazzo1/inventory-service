@@ -10,5 +10,6 @@
     <include file="changelog/0000002-product_category-create_table-v1.0.0.xml" relativeToChangelogFile="true" />
     <include file="changelog/0000003-product-create_table-v1.0.0.xml" relativeToChangelogFile="true" />
     <include file="changelog/0000004-customer_order_product-create_table-v1.0.0.xml" relativeToChangelogFile="true" />
+    <include file="changelog/0000005-customer_order_log_error-create_table-v1.0.0.xml" relativeToChangelogFile="true" />
 
 </databaseChangeLog>

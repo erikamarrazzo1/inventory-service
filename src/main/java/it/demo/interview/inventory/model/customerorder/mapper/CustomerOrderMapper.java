@@ -1,13 +1,13 @@
 package it.demo.interview.inventory.model.customerorder.mapper;
 
 import it.demo.interview.inventory.model.customerorder.CustomerOrder;
+import it.demo.interview.inventory.model.customerorder.CustomerOrderStatus;
 import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
 import it.demo.interview.inventory.model.customerorderproduct.CustomerOrderProduct;
 import it.demo.interview.inventory.model.customerorderproduct.CustomerOrderProductId;
 import it.demo.interview.inventory.model.product.Product;
 import it.demo.interview.inventory.model.product.dto.ProductDto;
-import it.demo.interview.inventory.utils.UUIDUtils;
-import org.slf4j.LoggerFactory;
+import it.demo.interview.inventory.util.UUIDUtils;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -27,6 +27,7 @@ public class CustomerOrderMapper {
                 .map(ProductDto::getAmount)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
+        customerOrder.setStatus(CustomerOrderStatus.PENDING);
         customerOrder.setTotalAmount(totalAmount);
         customerOrder.setTotalProductsQuantity((long) orderedProducts.size());
 
@@ -59,6 +60,7 @@ public class CustomerOrderMapper {
     public CustomerOrder partialUpdate(CustomerOrderDto dto, CustomerOrder entity) {
         entity.setTotalProductsQuantity(dto.getTotalProductsQuantity());
         entity.setTotalAmount(dto.getTotalAmount());
+        entity.setStatus(CustomerOrderStatus.valueOf(dto.getStatus()));
 
         List<CustomerOrderProduct> partialUpdateCustomerOrderProducts = new ArrayList<>();
         for (CustomerOrderDto.ProductDto productDto : dto.getProducts()) {
@@ -75,6 +77,7 @@ public class CustomerOrderMapper {
     public CustomerOrderDto toDto(CustomerOrder customerOrder) {
         CustomerOrderDto customerOrderDto = new CustomerOrderDto();
         customerOrderDto.setOrderNumber(customerOrder.getOrderNumber());
+        customerOrderDto.setStatus(customerOrder.getStatus().name());
         customerOrderDto.setTotalAmount(customerOrder.getTotalAmount());
         customerOrderDto.setOrderCreatedAt(customerOrder.getCreateDateTime());
         customerOrderDto.setTotalProductsQuantity(customerOrder.getTotalProductsQuantity());

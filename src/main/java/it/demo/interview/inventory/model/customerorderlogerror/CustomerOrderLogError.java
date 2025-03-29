@@ -1,0 +1,28 @@
+package it.demo.interview.inventory.model.customerorderlogerror;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+import java.io.Serializable;
+
+@Getter
+@Setter
+@ToString(onlyExplicitlyIncluded = true)
+@Entity
+@Table(name = "customer_order_log_error")
+public class CustomerOrderLogError implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @ToString.Include
+    @Column(nullable = false, unique = true)
+    private String orderNumber;
+
+    @ToString.Include
+    private String errorMessage;
+}

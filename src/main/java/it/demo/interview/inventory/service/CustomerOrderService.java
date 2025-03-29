@@ -1,11 +1,12 @@
 package it.demo.interview.inventory.service;
 
+import it.demo.interview.inventory.event.message.CustomerOrderEventMessage;
 import it.demo.interview.inventory.event.producer.CustomerOrderEventProducer;
 import it.demo.interview.inventory.model.customerorder.CustomerOrder;
 import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
 import it.demo.interview.inventory.model.customerorder.mapper.CustomerOrderMapper;
 import it.demo.interview.inventory.model.product.dto.ProductDto;
-import it.demo.interview.inventory.repository.customerorder.CustomerOrderRepository;
+import it.demo.interview.inventory.repository.CustomerOrderRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,6 +52,7 @@ public class CustomerOrderService {
     }
 
     private CustomerOrder createOrUpdateCustomerOrder(CustomerOrder customerOrder) {
+        log.info("Saving customer order into database...");
         if (customerOrder.getId() == null) {
             customerOrder.setCreateDateTime(LocalDateTime.now());
         }
@@ -64,23 +66,27 @@ public class CustomerOrderService {
 
     @Transactional
     public CustomerOrderDto saveAndIndex(List<ProductDto> orderedProducts) {
-        log.info("Saving order in database...");
+        log.info("Saving request of a customer order...");
+
+        // save the customer order with products
         CustomerOrder customerOrder = create(orderedProducts);
         customerOrder = customerOrderMapper.createCustomerOrderProducts(orderedProducts, customerOrder);
         customerOrder = createOrUpdateCustomerOrder(customerOrder);
-
-        CustomerOrderDto customerOrderDto = customerOrderMapper.toDto(customerOrder);
-        customerOrderEventProducer.sendCustomerOrderCreate(customerOrderDto);
         log.info("Order with number {} saved in database successfully.", customerOrder.getOrderNumber());
 
-        log.info("Indexing order with number {} on elasticsearch...", customerOrder.getOrderNumber());
+        // put in the queue to process asynchronously
+        CustomerOrderEventMessage customerOrderEventMessage = new CustomerOrderEventMessage(customerOrder.getOrderNumber());
+        customerOrderEventProducer.sendCustomerOrderCreate(customerOrderEventMessage);
+
+        // save on elastic
         customerOrderIndexService.indexOrder(customerOrder);
-        log.info("Order with number {} indexed successfully.", customerOrder.getOrderNumber());
 
         return customerOrderMapper.toDto(customerOrder);
     }
 
+    @Transactional
     public void deleteByOrderNumber(String orderNumber) {
         customerOrderRepository.deleteByOrderNumber(orderNumber);
+        customerOrderIndexService.deleteFromIndex(orderNumber);
     }
 }

@@ -38,6 +38,10 @@ public class CustomerOrder implements Serializable {
     @ToString.Include
     private BigDecimal totalAmount;
 
+    @ToString.Include
+    @Enumerated(EnumType.STRING)
+    private CustomerOrderStatus status;
+
     @OneToMany(mappedBy = "customerOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CustomerOrderProduct> customerOrderProducts;
 

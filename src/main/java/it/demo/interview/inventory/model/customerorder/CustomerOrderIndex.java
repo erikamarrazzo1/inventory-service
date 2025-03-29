@@ -24,6 +24,8 @@ public class CustomerOrderIndex {
 
     private BigDecimal totalAmount;
 
+    private String status;
+
     private List<ProductIndex> products;
 
     @Getter

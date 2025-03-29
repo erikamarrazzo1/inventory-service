@@ -1,4 +1,4 @@
-package it.demo.interview.inventory.repository.customerorder;
+package it.demo.interview.inventory.repository;
 
 import it.demo.interview.inventory.model.customerorder.CustomerOrderIndex;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;

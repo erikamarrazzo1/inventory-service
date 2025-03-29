@@ -32,6 +32,9 @@ public class Product implements Serializable {
     @ToString.Include
     private BigDecimal amount;
 
+    @ToString.Include
+    private Long availableStock;
+
     @ManyToOne
     @JoinColumn(name = "product_category_id")
     private ProductCategory productCategory;

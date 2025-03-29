@@ -1,4 +1,4 @@
-package it.demo.interview.inventory.repository.productcategory;
+package it.demo.interview.inventory.repository;
 
 import it.demo.interview.inventory.model.productcategory.ProductCategory;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -1,4 +1,4 @@
-package it.demo.interview.inventory.controller.customerorder;
+package it.demo.interview.inventory.controller.customerorder.v1;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -27,7 +27,7 @@ import static org.springframework.http.ResponseEntity.ok;
 @Tag(name = "Customer Order API")
 @Slf4j
 @RestController
-@RequestMapping(CUSTOMER_ORDERS)
+@RequestMapping(CUSTOMER_ORDERS_V1)
 public class CustomerOrderController {
 
     private final CustomerOrderService customerOrderService;

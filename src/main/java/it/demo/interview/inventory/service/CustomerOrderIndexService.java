@@ -5,7 +5,7 @@ import it.demo.interview.inventory.model.customerorder.CustomerOrderIndex;
 import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
 import it.demo.interview.inventory.model.customerorder.mapper.CustomerOrderIndexMapper;
 import it.demo.interview.inventory.model.customerorder.search.CustomerOrderSearchParams;
-import it.demo.interview.inventory.repository.customerorder.CustomerOrderIndexRepository;
+import it.demo.interview.inventory.repository.CustomerOrderIndexRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -37,10 +37,10 @@ public class CustomerOrderIndexService {
     }
 
     public void indexOrder(CustomerOrder customerOrder) {
-        log.debug("Creating index of order with number {}...", customerOrder.getOrderNumber());
+        log.info("Creating index of order with number {}...", customerOrder.getOrderNumber());
         CustomerOrderIndex customerOrderIndex = customerOrderIndexMapper.toOrderIndex(customerOrder);
         customerOrderIndexRepository.save(customerOrderIndex);
-        log.debug("Order with number {} indexed successfully.", customerOrder.getOrderNumber());
+        log.info("Order with number {} indexed successfully.", customerOrder.getOrderNumber());
     }
 
     public Page<CustomerOrderDto> searchOrders(CustomerOrderSearchParams params) {
@@ -52,6 +52,7 @@ public class CustomerOrderIndexService {
         addOrderNumberFilter(criteria, params);
         addStartDateFilter(criteria, params);
         addStartEndFilter(criteria, params);
+        addStatusFilter(criteria, params);
 
         CriteriaQuery query = new CriteriaQuery(criteria);
         query.setPageable(pageRequest);
@@ -66,6 +67,12 @@ public class CustomerOrderIndexService {
         );
     }
 
+    public void deleteFromIndex(String orderNumber) {
+        log.debug("Deleting index of order with number {}...", orderNumber);
+        customerOrderIndexRepository.deleteById(orderNumber);
+        log.debug("Order with number {} deleted successfully from index.", orderNumber);
+    }
+
     private void addOrderNumberFilter(Criteria criteria, CustomerOrderSearchParams params) {
         if (params.getOrderNumber() != null && !params.getOrderNumber().isEmpty()) {
             log.info("Adding filter numberOrder {}...", params.getOrderNumber());
@@ -78,6 +85,13 @@ public class CustomerOrderIndexService {
         if (params.getStartDate() != null) {
             log.info("Adding filter startDate {}...", params.getStartDate());
             criteria.and(new Criteria("createDate").greaterThanEqual(params.getStartDate().format(formatter)));
+        }
+    }
+
+    private void addStatusFilter(Criteria criteria, CustomerOrderSearchParams params) {
+        if (params.getStatus() != null && !params.getStatus().isEmpty()) {
+            log.info("Adding filter status {}...", params.getStatus());
+            criteria.and(new Criteria("status").contains(params.getStatus()));
         }
     }
 
