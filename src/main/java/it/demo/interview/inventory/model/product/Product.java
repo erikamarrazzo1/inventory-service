@@ -9,6 +9,7 @@ import lombok.ToString;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Set;
 
 @Entity
@@ -34,6 +35,8 @@ public class Product implements Serializable {
 
     @ToString.Include
     private Long availableStock;
+
+    private LocalDateTime createDateTime;
 
     @ManyToOne
     @JoinColumn(name = "product_category_id")

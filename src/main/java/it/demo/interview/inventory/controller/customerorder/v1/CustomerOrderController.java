@@ -46,7 +46,7 @@ public class CustomerOrderController {
             @ApiResponse(responseCode = "400", content = {@Content(mediaType = "application/json")},  description = "Missing body.")
     })
     @PostMapping
-    public ResponseEntity<CustomerOrderDto> createCustomerOrder(@RequestBody List<ProductDto> orderedProducts) {
+    public ResponseEntity<CustomerOrderDto> createCustomerOrder(@RequestBody List<CustomerOrderDto.ProductDto> orderedProducts) {
         CustomerOrderDto result = customerOrderService.saveAndIndex(orderedProducts);
         return ok().body(result);
     }

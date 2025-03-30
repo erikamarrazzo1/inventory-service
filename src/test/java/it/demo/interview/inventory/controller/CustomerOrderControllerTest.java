@@ -46,7 +46,7 @@ class CustomerOrderControllerTest {
     @Description("Test API to create a customer order from a list of products.")
     void testCreateCustomerOrder() throws Exception {
         CustomerOrderDto mockOrder = new CustomerOrderDto();
-        List<ProductDto> products = new ArrayList<>();
+        List<CustomerOrderDto.ProductDto> products = new ArrayList<>();
         Mockito.when(customerOrderService.saveAndIndex(any())).thenReturn(mockOrder);
 
         mockMvc.perform(MockMvcRequestBuilders.post(CUSTOMER_ORDERS_BASE_PATH)

@@ -3,6 +3,7 @@ package it.demo.interview.inventory.model.product.dto;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -15,6 +16,8 @@ public class ProductDto {
     private String productNumber;
 
     private String name;
+
+    private LocalDateTime createDateTime;
 
     private Long productCategoryId;
 

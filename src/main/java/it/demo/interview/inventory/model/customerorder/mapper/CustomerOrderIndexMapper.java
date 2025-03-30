@@ -40,10 +40,10 @@ public class CustomerOrderIndexMapper {
         for (CustomerOrderIndex.ProductIndex productIndex : index.getProducts()) {
             CustomerOrderDto.ProductDto productDto = new CustomerOrderDto.ProductDto();
             productDto.setId(productIndex.getId());
-            productDto.setName(productIndex.getProductName());
+            productDto.setName(productIndex.getName());
             productDto.setTotalAmount(productIndex.getTotalAmount());
             productDto.setProductNumber(productIndex.getProductNumber());
-            productDto.setQuantity(productIndex.getQuantity());
+            productDto.setOrderedQuantity(productIndex.getOrderedProductsQuantity());
             productDtos.add(productDto);
         }
 
@@ -57,8 +57,8 @@ public class CustomerOrderIndexMapper {
             CustomerOrderIndex.ProductIndex productIndex = new CustomerOrderIndex.ProductIndex();
             productIndex.setId(customerOrderProduct.getProduct().getId());
             productIndex.setProductNumber(customerOrderProduct.getProduct().getProductNumber());
-            productIndex.setProductName(customerOrderProduct.getProduct().getName());
-            productIndex.setQuantity(customerOrderProduct.getQuantity());
+            productIndex.setName(customerOrderProduct.getProduct().getName());
+            productIndex.setOrderedProductsQuantity(customerOrderProduct.getProductOrderedQuantity());
             productIndex.setTotalAmount(customerOrderProduct.getTotalAmount());
 
             productIndexes.add(productIndex);

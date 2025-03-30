@@ -40,7 +40,7 @@ class CustomerOrderServiceTest {
     @Mock
     private CustomerOrderEventProducer customerOrderEventProducer;
 
-    private List<ProductDto> productList;
+    private List<CustomerOrderDto.ProductDto> productList;
 
     @BeforeEach
     void setUp() {
@@ -76,7 +76,7 @@ class CustomerOrderServiceTest {
 
     @Test
     void testSaveAndIndex() {
-        List<ProductDto> orderedProducts = new ArrayList<>();
+        List<CustomerOrderDto.ProductDto> orderedProducts = new ArrayList<>();
         CustomerOrder mockOrder = mock(CustomerOrder.class);
         when(customerOrderMapper.createCustomerOrderEntity(orderedProducts)).thenReturn(mockOrder);
         when(customerOrderMapper.createCustomerOrderProducts(orderedProducts, mockOrder)).thenReturn(mockOrder);

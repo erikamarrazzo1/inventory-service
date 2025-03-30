@@ -14,6 +14,8 @@ public class ProductMapper {
         product.setName(product.getName());
         product.setProductNumber(productDto.getProductNumber());
         product.setPrice(productDto.getPrice());
+        product.setCreateDateTime(productDto.getCreateDateTime());
+        product.setAvailableStock(productDto.getAvailableStock());
         ProductCategory productCategory = new ProductCategory();
         productCategory.setId(productDto.getProductCategoryId());
         product.setProductCategory(productCategory);
@@ -24,9 +26,11 @@ public class ProductMapper {
         ProductDto productDto = new ProductDto();
         productDto.setId(product.getId());
         productDto.setName(product.getName());
+        productDto.setCreateDateTime(product.getCreateDateTime());
         productDto.setProductNumber(product.getProductNumber());
         productDto.setProductCategoryId(product.getProductCategory().getId());
         productDto.setPrice(product.getPrice());
+        productDto.setAvailableStock(product.getAvailableStock());
         return productDto;
     }
 
@@ -36,6 +40,7 @@ public class ProductMapper {
         product.setProductCategory(productCategory);
         product.setPrice(productDto.getPrice());
         product.setName(productDto.getName());
+        product.setAvailableStock(productDto.getAvailableStock());
         return product;
     }
 }

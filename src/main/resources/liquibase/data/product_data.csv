@@ -1,4 +1,4 @@
-id,product_number,created_date_time,amount,available_stock,product_category_id
+id,product_number,create_date_time,price,available_stock,product_category_id
 1,DRSS0001,2025-03-27T10:30:00,10,10,1
 2,DRSS0002,2025-03-27T10:30:00,10,10,1
 3,DRSS0003,2025-03-27T10:30:00,10,10,1

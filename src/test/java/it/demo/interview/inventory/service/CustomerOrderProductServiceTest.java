@@ -46,7 +46,7 @@ class CustomerOrderProductServiceTest {
 
         customerOrderProduct = new CustomerOrderProduct();
         customerOrderProduct.setProduct(product);
-        customerOrderProduct.setQuantity(5L);
+        customerOrderProduct.setProductOrderedQuantity(5L);
 
         customerOrder = new CustomerOrder();
         customerOrder.setOrderNumber("ORDER123");
@@ -71,7 +71,7 @@ class CustomerOrderProductServiceTest {
     @Test
     void testProcessCustomerOrder_Failure() {
         product.setAvailableStock(2L);
-        customerOrderProduct.setQuantity(5L);
+        customerOrderProduct.setProductOrderedQuantity(5L);
 
         when(customerOrderRepository.findByOrderNumber("ORDER123")).thenReturn(Optional.of(customerOrder));
         doNothing().when(customerOrderLogErrorService).save(any(CustomerOrderLogErrorDto.class));

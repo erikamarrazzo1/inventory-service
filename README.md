@@ -13,7 +13,7 @@ The inventory-service is a service written in Java, using the Spring framework, 
 🔎 **Elasticsearch** 8.17.4 \
 🐳 **Docker Compose**
 
-In addiction: *JPA* for object relational mapping; *liquibase* to perform automatic populing of database; *lombok* to autogenerate common operations (getter, setter, to string, etc.).
+In addiction: *JPA* for object relational mapping; *liquibase* to perform automatic setup of database; *lombok* to autogenerate common operations (getter, setter, to string, etc.).
 
 ## Run Locally
 

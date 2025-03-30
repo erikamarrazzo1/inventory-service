@@ -35,7 +35,7 @@ public class CustomerOrderService {
         this.customerOrderEventProducer = customerOrderEventProducer;
     }
 
-    public CustomerOrder create(List<ProductDto> orderedProducts) {
+    public CustomerOrder create(List<CustomerOrderDto.ProductDto> orderedProducts) {
         log.info("Creating new customer order...");
         CustomerOrder customerOrder = customerOrderMapper.createCustomerOrderEntity(orderedProducts);
         customerOrder = createOrUpdateCustomerOrder(customerOrder);
@@ -65,7 +65,7 @@ public class CustomerOrderService {
     }
 
     @Transactional
-    public CustomerOrderDto saveAndIndex(List<ProductDto> orderedProducts) {
+    public CustomerOrderDto saveAndIndex(List<CustomerOrderDto.ProductDto> orderedProducts) {
         log.info("Saving request of a customer order...");
 
         // save the customer order

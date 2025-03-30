@@ -19,12 +19,12 @@ public class CustomerOrderMapper {
 
     private final static int ORDER_NUMBER_LENGTH = 12;
 
-    public CustomerOrder createCustomerOrderEntity(List<ProductDto> orderedProducts) {
+    public CustomerOrder createCustomerOrderEntity(List<CustomerOrderDto.ProductDto> orderedProducts) {
         CustomerOrder customerOrder = new CustomerOrder();
         customerOrder.setOrderNumber(UUIDUtils.generateID(ORDER_NUMBER_LENGTH));
 
         BigDecimal totalAmount = orderedProducts.stream()
-                .map(ProductDto::getPrice)
+                .map(CustomerOrderDto.ProductDto::getTotalAmount)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         customerOrder.setStatus(CustomerOrderStatus.PENDING);

@@ -36,9 +36,9 @@ public class CustomerOrderIndex {
 
         private String productNumber;
 
-        private String productName;
+        private String name;
 
-        private Long quantity;
+        private Long orderedProductsQuantity;
 
         private BigDecimal totalAmount;
     }

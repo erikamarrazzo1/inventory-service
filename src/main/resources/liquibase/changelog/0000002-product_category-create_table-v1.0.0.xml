@@ -18,7 +18,7 @@
         </createTable>
     </changeSet>
 
-    <changeSet id="0000002-2" author="tuo_nome" context="load-data">
+    <changeSet id="0000002-2" author="erikamarrazzo" context="load-data">
         <loadData
                 file="liquibase/data/product_category_data.csv"
                 tableName="product_category"
