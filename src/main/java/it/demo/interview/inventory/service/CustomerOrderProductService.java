@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static java.time.LocalDateTime.now;
+
 @Service
 @Slf4j
 public class CustomerOrderProductService {
@@ -47,14 +49,14 @@ public class CustomerOrderProductService {
             // update the available stock for all products in the customer order
             for (CustomerOrderProduct requestedProduct : customerOrderProducts) {
                 Product product = requestedProduct.getProduct();
-                product.setAvailableStock(product.getAvailableStock() - requestedProduct.getQuantity());
+                product.setAvailableStock(product.getAvailableStock() - requestedProduct.getProductOrderedQuantity());
             }
             // set customer order status to completed
             customerOrder.get().setStatus(CustomerOrderStatus.COMPLETED);
         } else {
             // set customer order status to failed
             customerOrder.get().setStatus(CustomerOrderStatus.FAILED);
-            CustomerOrderLogErrorDto customerOrderLogErrorDto = new CustomerOrderLogErrorDto(orderNumber, customerOrderErrors);
+            CustomerOrderLogErrorDto customerOrderLogErrorDto = new CustomerOrderLogErrorDto(orderNumber, now(), customerOrderErrors);
             customerOrderLogErrorService.save(customerOrderLogErrorDto);
         }
 
@@ -68,7 +70,7 @@ public class CustomerOrderProductService {
         boolean result = true;
 
         for (CustomerOrderProduct requestedProduct : customerOrderProducts) {
-            if (requestedProduct.getQuantity() > requestedProduct.getProductAvailableStock()) {
+            if (requestedProduct.getProductOrderedQuantity() > requestedProduct.getProductAvailableStock()) {
                 log.error("Product {} has not sufficient stock.", requestedProduct.getProductNumber());
                 customerOrderErrors.add("Product + " + requestedProduct.getProductNumber() + " has not sufficient stock.");
                 result = false;

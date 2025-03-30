@@ -14,12 +14,12 @@ public class ProductDto {
 
     private String productNumber;
 
-    private String productName;
+    private String name;
 
     private Long productCategoryId;
 
-    private Long quantity;
+    private Long availableStock;
 
-    private BigDecimal amount;
+    private BigDecimal price;
 
 }

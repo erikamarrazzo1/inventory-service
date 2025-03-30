@@ -28,13 +28,13 @@ public class CustomerOrderDto {
     @Setter
     public static class ProductDto {
 
-        private Long productId;
+        private Long id;
 
         private String productNumber;
 
-        private String productName;
+        private String name;
 
-        private Long quantity;
+        private Long orderedQuantity;
 
         private BigDecimal totalAmount;
     }

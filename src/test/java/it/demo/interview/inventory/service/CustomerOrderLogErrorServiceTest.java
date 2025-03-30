@@ -39,7 +39,7 @@ class CustomerOrderLogErrorServiceTest {
 
         customerOrderLogError = new CustomerOrderLogError();
         customerOrderLogError.setOrderNumber("ORD123");
-        customerOrderLogError.setErrorMessage(List.of("Error1", "Error2").toString());
+        customerOrderLogError.setErrors(List.of("Error1", "Error2").toString());
     }
 
     @Test

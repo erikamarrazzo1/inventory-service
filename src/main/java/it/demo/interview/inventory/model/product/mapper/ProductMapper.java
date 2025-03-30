@@ -13,7 +13,7 @@ public class ProductMapper {
         product.setId(productDto.getId());
         product.setName(product.getName());
         product.setProductNumber(productDto.getProductNumber());
-        product.setAmount(productDto.getAmount());
+        product.setPrice(productDto.getPrice());
         ProductCategory productCategory = new ProductCategory();
         productCategory.setId(productDto.getProductCategoryId());
         product.setProductCategory(productCategory);
@@ -23,10 +23,10 @@ public class ProductMapper {
     public ProductDto toDto(Product product) {
         ProductDto productDto = new ProductDto();
         productDto.setId(product.getId());
-        productDto.setProductName(product.getName());
+        productDto.setName(product.getName());
         productDto.setProductNumber(product.getProductNumber());
         productDto.setProductCategoryId(product.getProductCategory().getId());
-        productDto.setAmount(product.getAmount());
+        productDto.setPrice(product.getPrice());
         return productDto;
     }
 
@@ -34,8 +34,8 @@ public class ProductMapper {
         ProductCategory productCategory = new ProductCategory();
         productCategory.setId(productDto.getProductCategoryId());
         product.setProductCategory(productCategory);
-        product.setAmount(productDto.getAmount());
-        product.setName(productDto.getProductName());
+        product.setPrice(productDto.getPrice());
+        product.setName(productDto.getName());
         return product;
     }
 }

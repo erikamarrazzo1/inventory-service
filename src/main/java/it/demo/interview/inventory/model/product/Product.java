@@ -30,7 +30,7 @@ public class Product implements Serializable {
     private String productNumber;
 
     @ToString.Include
-    private BigDecimal amount;
+    private BigDecimal price;
 
     @ToString.Include
     private Long availableStock;

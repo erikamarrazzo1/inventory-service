@@ -6,6 +6,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -24,5 +25,8 @@ public class CustomerOrderLogError implements Serializable {
     private String orderNumber;
 
     @ToString.Include
-    private String errorMessage;
+    private LocalDateTime dateTime;
+
+    @ToString.Include
+    private String errors;
 }

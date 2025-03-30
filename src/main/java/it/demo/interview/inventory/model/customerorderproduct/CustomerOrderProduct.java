@@ -30,9 +30,8 @@ public class CustomerOrderProduct implements Serializable {
     @JoinColumn(name = "product_id")
     private Product product;
 
-
     @Column(nullable = false)
-    private Long quantity;
+    private Long productOrderedQuantity;
 
     private BigDecimal totalAmount;
 

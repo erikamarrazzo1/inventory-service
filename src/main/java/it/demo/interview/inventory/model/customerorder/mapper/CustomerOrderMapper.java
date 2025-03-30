@@ -24,7 +24,7 @@ public class CustomerOrderMapper {
         customerOrder.setOrderNumber(UUIDUtils.generateID(ORDER_NUMBER_LENGTH));
 
         BigDecimal totalAmount = orderedProducts.stream()
-                .map(ProductDto::getAmount)
+                .map(ProductDto::getPrice)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         customerOrder.setStatus(CustomerOrderStatus.PENDING);
@@ -34,9 +34,9 @@ public class CustomerOrderMapper {
         return customerOrder;
     }
 
-    public CustomerOrder createCustomerOrderProducts(List<ProductDto> orderedProducts, CustomerOrder customerOrder) {
+    public CustomerOrder createCustomerOrderProducts(List<CustomerOrderDto.ProductDto> orderedProducts, CustomerOrder customerOrder) {
         List<CustomerOrderProduct> customerOrderProducts = new ArrayList<>();
-        for (ProductDto productDto : orderedProducts) {
+        for (CustomerOrderDto.ProductDto productDto : orderedProducts) {
             CustomerOrderProduct customerOrderProduct = new CustomerOrderProduct();
 
             CustomerOrderProductId customerOrderProductId = new CustomerOrderProductId();
@@ -48,8 +48,8 @@ public class CustomerOrderMapper {
             product.setId(productDto.getId());
             customerOrderProduct.setProduct(product);
 
-            customerOrderProduct.setQuantity(productDto.getQuantity());
-            customerOrderProduct.setTotalAmount(productDto.getAmount());
+            customerOrderProduct.setProductOrderedQuantity(productDto.getOrderedQuantity());
+            customerOrderProduct.setTotalAmount(productDto.getTotalAmount());
             customerOrderProduct.setId(customerOrderProductId);
             customerOrderProducts.add(customerOrderProduct);
         }
@@ -65,7 +65,7 @@ public class CustomerOrderMapper {
         List<CustomerOrderProduct> partialUpdateCustomerOrderProducts = new ArrayList<>();
         for (CustomerOrderDto.ProductDto productDto : dto.getProducts()) {
             CustomerOrderProduct customerOrderProduct = new CustomerOrderProduct();
-            customerOrderProduct.setQuantity(productDto.getQuantity());
+            customerOrderProduct.setProductOrderedQuantity(productDto.getOrderedQuantity());
             customerOrderProduct.setTotalAmount(dto.getTotalAmount());
             partialUpdateCustomerOrderProducts.add(customerOrderProduct);
         }
@@ -93,10 +93,10 @@ public class CustomerOrderMapper {
 
         for (CustomerOrderProduct customerOrderProduct : customerOrder.getCustomerOrderProducts()) {
             CustomerOrderDto.ProductDto productDto = new CustomerOrderDto.ProductDto();
-            productDto.setProductId(customerOrderProduct.getProduct().getId());
+            productDto.setId(customerOrderProduct.getProduct().getId());
             productDto.setProductNumber(customerOrderProduct.getProduct().getProductNumber());
-            productDto.setProductName(customerOrderProduct.getProduct().getName());
-            productDto.setQuantity(customerOrderProduct.getQuantity());
+            productDto.setName(customerOrderProduct.getProduct().getName());
+            productDto.setOrderedQuantity(customerOrderProduct.getProductOrderedQuantity());
             productDto.setTotalAmount(customerOrderProduct.getTotalAmount());
 
             products.add(productDto);

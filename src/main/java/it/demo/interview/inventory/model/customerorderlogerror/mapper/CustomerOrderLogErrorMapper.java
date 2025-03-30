@@ -12,7 +12,8 @@ public class CustomerOrderLogErrorMapper {
     public CustomerOrderLogErrorDto toDto(CustomerOrderLogError customerOrderLogError) {
         CustomerOrderLogErrorDto customerOrderLogErrorDto = new CustomerOrderLogErrorDto();
         customerOrderLogErrorDto.setOrderNumber(customerOrderLogError.getOrderNumber());
-        customerOrderLogErrorDto.setErrors(Collections.singletonList(customerOrderLogError.getErrorMessage()));
+        customerOrderLogErrorDto.setDateTime(customerOrderLogError.getDateTime());
+        customerOrderLogErrorDto.setErrors(Collections.singletonList(customerOrderLogError.getErrors()));
 
         return customerOrderLogErrorDto;
     }
@@ -20,7 +21,8 @@ public class CustomerOrderLogErrorMapper {
     public CustomerOrderLogError fromDto(CustomerOrderLogErrorDto customerOrderLogErrorDto) {
         CustomerOrderLogError customerOrderLogError = new CustomerOrderLogError();
         customerOrderLogError.setOrderNumber(customerOrderLogErrorDto.getOrderNumber());
-        customerOrderLogError.setErrorMessage(customerOrderLogErrorDto.getErrors().toString());
+        customerOrderLogError.setDateTime(customerOrderLogErrorDto.getDateTime());
+        customerOrderLogError.setErrors(customerOrderLogErrorDto.getErrors().toString());
         return customerOrderLogError;
     }
 }

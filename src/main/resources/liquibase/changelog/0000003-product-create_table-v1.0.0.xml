@@ -14,9 +14,9 @@
             <column name="product_number" type="varchar(255)">
                 <constraints nullable="false" unique="true" />
             </column>
-            <column name="created_date_time" type="datetime" />
+            <column name="create_date_time" type="datetime" />
             <column name="name" type="varchar(255)" />
-            <column name="amount" type="DECIMAL(10, 2)" />
+            <column name="price" type="DECIMAL(10, 2)" />
             <column name="available_stock" type="bigint" />
             <column name="product_category_id" type="bigint" />
         </createTable>

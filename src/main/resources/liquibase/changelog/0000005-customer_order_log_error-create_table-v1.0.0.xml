@@ -13,7 +13,8 @@
             <column name="order_number" type="varchar(255)">
                 <constraints unique="true" />
             </column>
-            <column name="error_message" type="varchar(255)" />
+            <column name="date_time" type="datetime" />
+            <column name="errors" type="varchar(255)" />
         </createTable>
         <createIndex indexName="idx_order_number_2" tableName="customer_order_log_error">
             <column name="order_number"/>

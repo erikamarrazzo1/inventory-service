@@ -39,8 +39,8 @@ public class CustomerOrderIndexMapper {
         List<CustomerOrderDto.ProductDto> productDtos = new ArrayList<>();
         for (CustomerOrderIndex.ProductIndex productIndex : index.getProducts()) {
             CustomerOrderDto.ProductDto productDto = new CustomerOrderDto.ProductDto();
-            productDto.setProductId(productIndex.getId());
-            productDto.setProductName(productIndex.getProductName());
+            productDto.setId(productIndex.getId());
+            productDto.setName(productIndex.getProductName());
             productDto.setTotalAmount(productIndex.getTotalAmount());
             productDto.setProductNumber(productIndex.getProductNumber());
             productDto.setQuantity(productIndex.getQuantity());
