@@ -10,6 +10,9 @@ public interface ApiResourcePaths {
     // Customer Orders
     String CUSTOMER_ORDERS_V1 = BASE_PATH_V1 + "/customer-orders";
 
+    // Customer Order Log Errors
+    String CUSTOMER_ORDER_LOG_ERRORS_V1 = BASE_PATH_V1 + "/customer-order-log-errors";
+
     // Products
     String PRODUCTS_V1 = BASE_PATH_V1 + "/products";
 

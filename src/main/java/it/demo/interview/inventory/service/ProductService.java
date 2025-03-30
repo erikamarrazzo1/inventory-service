@@ -57,7 +57,7 @@ public class ProductService {
         return products.stream().map(productMapper::toDto).collect(Collectors.toList());
     }
 
-    public void deleteByOrderNumber(Long id) {
+    public void deleteById(Long id) {
         productRepository.deleteById(id);
     }
 

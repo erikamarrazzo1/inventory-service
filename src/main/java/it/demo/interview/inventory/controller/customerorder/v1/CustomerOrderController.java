@@ -33,8 +33,8 @@ public class CustomerOrderController {
     private final CustomerOrderService customerOrderService;
     private final CustomerOrderIndexService customerOrderIndexService;
 
-    CustomerOrderController(CustomerOrderService customerOrderService,
-                            CustomerOrderIndexService customerOrderIndexService) {
+    public CustomerOrderController(CustomerOrderService customerOrderService,
+                                   CustomerOrderIndexService customerOrderIndexService) {
         this.customerOrderService = customerOrderService;
         this.customerOrderIndexService = customerOrderIndexService;
     }
@@ -93,9 +93,7 @@ public class CustomerOrderController {
     @Operation(summary = "Delete a product category by order number.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "ProductCategory deleted."),
-            @ApiResponse(responseCode = "404", description = "ProductCategory not found."),
-            @ApiResponse(responseCode = "400", description = "Missing param."),
-            @ApiResponse(responseCode = "500", description = "Error occurred deleting ProductCategory.")
+            @ApiResponse(responseCode = "404", description = "Missing param.")
     })
     @DeleteMapping(value = "/{orderNumber}")
     public ResponseEntity<Void> deleteCustomerOrder(@PathVariable String orderNumber) {

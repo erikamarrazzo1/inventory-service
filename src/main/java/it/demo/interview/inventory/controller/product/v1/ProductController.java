@@ -92,13 +92,11 @@ public class ProductController {
     @Operation(summary = "Delete a product category by ID.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Product deleted."),
-            @ApiResponse(responseCode = "404", description = "Product not found."),
-            @ApiResponse(responseCode = "400", description = "Missing param."),
-            @ApiResponse(responseCode = "500", description = "Error occurred deleting Product.")
+            @ApiResponse(responseCode = "404", description = "Missing param."),
     })
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
-        productService.deleteByOrderNumber(id);
+        productService.deleteById(id);
         return noContent().build();
     }
 }

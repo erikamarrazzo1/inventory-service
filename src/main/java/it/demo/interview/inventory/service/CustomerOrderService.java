@@ -45,7 +45,7 @@ public class CustomerOrderService {
     public CustomerOrderDto update(String orderNumber, CustomerOrderDto customerOrderDto) {
         log.info("Updating customer order with order number: {}...", customerOrderDto.getOrderNumber());
         Optional<CustomerOrder> customerOrder = customerOrderRepository.findByOrderNumber(orderNumber);
-        Assert.isTrue(customerOrder.isPresent(), "Customer order not found");
+        Assert.isTrue(customerOrder.isPresent(), "Customer order not found.");
         CustomerOrder customerOrderUpdate = customerOrderMapper.partialUpdate(customerOrderDto, customerOrder.get());
         customerOrderUpdate = createOrUpdateCustomerOrder(customerOrderUpdate);
         return customerOrderMapper.toDto(customerOrderUpdate);
@@ -68,8 +68,10 @@ public class CustomerOrderService {
     public CustomerOrderDto saveAndIndex(List<ProductDto> orderedProducts) {
         log.info("Saving request of a customer order...");
 
-        // save the customer order with products
+        // save the customer order
         CustomerOrder customerOrder = create(orderedProducts);
+
+        // save products related to the customer order
         customerOrder = customerOrderMapper.createCustomerOrderProducts(orderedProducts, customerOrder);
         customerOrder = createOrUpdateCustomerOrder(customerOrder);
         log.info("Order with number {} saved in database successfully.", customerOrder.getOrderNumber());
@@ -78,7 +80,7 @@ public class CustomerOrderService {
         CustomerOrderEventMessage customerOrderEventMessage = new CustomerOrderEventMessage(customerOrder.getOrderNumber());
         customerOrderEventProducer.sendCustomerOrderCreate(customerOrderEventMessage);
 
-        // save on elastic
+        // save customer order to elasticsearch index
         customerOrderIndexService.indexOrder(customerOrder);
 
         return customerOrderMapper.toDto(customerOrder);
