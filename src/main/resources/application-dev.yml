@@ -1,0 +1,29 @@
+server:
+  port: 8081
+  shutdown: graceful
+
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: jdbc:postgresql://db:5432/inventory_db?currentSchema=inventory
+    username: demouser
+    password: demouser_dev
+    driver-class-name: org.postgresql.Driver
+    jpa:
+      database-platform: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    change-log: classpath:liquibase/changelog-master.xml
+    url: jdbc:postgresql://db:5432/inventory_db
+    user: demouser
+    password: demouser_dev
+    default-schema: inventory
+  elasticsearch:
+    uris: http://elasticsearch:9200
+    username: elastic
+    password: elasticdemo
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+    username: rabbit
+    password: rabbitdemo

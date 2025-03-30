@@ -93,6 +93,7 @@ public class CustomerOrderMapper {
 
         for (CustomerOrderProduct customerOrderProduct : customerOrder.getCustomerOrderProducts()) {
             CustomerOrderDto.ProductDto productDto = new CustomerOrderDto.ProductDto();
+            productDto.setProductId(customerOrderProduct.getProduct().getId());
             productDto.setProductNumber(customerOrderProduct.getProduct().getProductNumber());
             productDto.setProductName(customerOrderProduct.getProduct().getName());
             productDto.setQuantity(customerOrderProduct.getQuantity());

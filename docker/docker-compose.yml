@@ -1,7 +1,10 @@
 version: '3.8'
 
+networks:
+  demo-network:
+
 services:
-  postgres:
+  db:
     image: postgres:13
     container_name: demo-interview-db
     restart: always
@@ -14,6 +17,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init-db:/docker-entrypoint-initdb.d/
+    networks:
+      - demo-network
 
   rabbitmq:
     image: rabbitmq:3-management
@@ -25,6 +30,8 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
+    networks:
+      - demo-network
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.17.4
@@ -39,6 +46,28 @@ services:
       - "9300:9300"
     volumes:
       - es_data:/usr/share/elasticsearch/data
+    networks:
+      - demo-network
+
+  inventory-service:
+    image: inventory-service:0.0.1
+    container_name: inventory_service
+    restart: always
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/inventory_db?currentSchema=inventory
+      SPRING_DATASOURCE_USERNAME: demouser
+      SPRING_DATASOURCE_PASSWORD: demouser_dev
+    depends_on:
+      - db
+      - rabbitmq
+      - elasticsearch
+    networks:
+      - demo-network
 
 volumes:
   postgres_data:

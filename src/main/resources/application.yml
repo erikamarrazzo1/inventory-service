@@ -27,10 +27,3 @@ spring:
     port: 5672
     username: rabbit
     password: rabbitdemo
-
-logging:
-  level:
-    org.springframework.amqp.rabbit: DEBUG
-    org.springframework.amqp: DEBUG
-    org.springframework.retry: DEBUG
-    org.springframework.transaction: DEBUG
