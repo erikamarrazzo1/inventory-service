@@ -15,6 +15,7 @@ The inventory-service is a service written in Java, using the Spring framework, 
 
 In addiction: *JPA* for object relational mapping; *liquibase* to perform automatic populing of database; *lombok* to autogenerate common operations (getter, setter, to string, etc.).
 
+##
 ## Run Locally
 
 Clone the project
@@ -44,21 +45,26 @@ Check the correct run
 
 
 
-
+##
 ## API Reference
 
 All APIs can be tested here: http://localhost:8081/swagger-ui/index.html
 
-
+##
 ## E/R Diagram
 
 ![ERDiagram](src/main/resources/static/er-diagram.png)
 
+##
 ## Stock Management Flow
 
-![ERDiagram](src/main/resources/static/flow-tech.jpeg)
+<p align="center">
+  <img src="src/main/resources/static/flow-tech.jpeg" alt="ERDiagram" width="350"/>
+</p>
 
+##
 ## Architecture
 
-![ERDiagram](src/main/resources/static/architecture.jpeg)
-
+<p align="center">
+  <img src="src/main/resources/static/architecture.jpeg" alt="ERDiagram" width="350"/>
+</p>
