@@ -35,12 +35,9 @@ public class ProductMapper {
     }
 
     public Product partialUpdate(ProductDto productDto, Product product) {
-        ProductCategory productCategory = new ProductCategory();
-        productCategory.setId(productDto.getProductCategoryId());
-        product.setProductCategory(productCategory);
-        product.setPrice(productDto.getPrice());
-        product.setName(productDto.getName());
-        product.setAvailableStock(productDto.getAvailableStock());
+        product.setPrice(productDto.getPrice() != null ? productDto.getPrice() : product.getPrice());
+        product.setName(productDto.getName() != null ? productDto.getName() : product.getName());
+        product.setAvailableStock(productDto.getAvailableStock() != null ? productDto.getAvailableStock() : product.getAvailableStock());
         return product;
     }
 }

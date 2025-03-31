@@ -13,7 +13,7 @@
             <column name="product_id" type="bigint">
                 <constraints nullable="false"/>
             </column>
-            <column name="ordered_product_quantity" type="int"/>
+            <column name="product_ordered_quantity" type="int"/>
             <column name="total_amount" type="decimal(10,2)"/>
         </createTable>
     </changeSet>

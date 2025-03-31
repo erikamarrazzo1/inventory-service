@@ -4,7 +4,6 @@ import it.demo.interview.inventory.event.producer.CustomerOrderEventProducer;
 import it.demo.interview.inventory.model.customerorder.CustomerOrder;
 import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
 import it.demo.interview.inventory.model.customerorder.mapper.CustomerOrderMapper;
-import it.demo.interview.inventory.model.product.dto.ProductDto;
 import it.demo.interview.inventory.repository.CustomerOrderRepository;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,9 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.testcontainers.elasticsearch.ElasticsearchContainer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +37,7 @@ class CustomerOrderServiceTest {
     @Mock
     private CustomerOrderEventProducer customerOrderEventProducer;
 
-    private List<CustomerOrderDto.ProductDto> productList;
+    private List<CustomerOrderDto.CustomerOrderProductDto> productList;
 
     @BeforeEach
     void setUp() {
@@ -76,7 +73,7 @@ class CustomerOrderServiceTest {
 
     @Test
     void testSaveAndIndex() {
-        List<CustomerOrderDto.ProductDto> orderedProducts = new ArrayList<>();
+        List<CustomerOrderDto.CustomerOrderProductDto> orderedProducts = new ArrayList<>();
         CustomerOrder mockOrder = mock(CustomerOrder.class);
         when(customerOrderMapper.createCustomerOrderEntity(orderedProducts)).thenReturn(mockOrder);
         when(customerOrderMapper.createCustomerOrderProducts(orderedProducts, mockOrder)).thenReturn(mockOrder);

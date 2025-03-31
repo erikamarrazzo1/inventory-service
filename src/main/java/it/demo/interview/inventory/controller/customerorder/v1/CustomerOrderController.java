@@ -8,7 +8,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
 import it.demo.interview.inventory.model.customerorder.search.CustomerOrderSearchParams;
-import it.demo.interview.inventory.model.product.dto.ProductDto;
 import it.demo.interview.inventory.service.CustomerOrderIndexService;
 import it.demo.interview.inventory.service.CustomerOrderService;
 import lombok.extern.slf4j.Slf4j;
@@ -46,7 +45,7 @@ public class CustomerOrderController {
             @ApiResponse(responseCode = "400", content = {@Content(mediaType = "application/json")},  description = "Missing body.")
     })
     @PostMapping
-    public ResponseEntity<CustomerOrderDto> createCustomerOrder(@RequestBody List<CustomerOrderDto.ProductDto> orderedProducts) {
+    public ResponseEntity<CustomerOrderDto> createCustomerOrder(@RequestBody List<CustomerOrderDto.CustomerOrderProductDto> orderedProducts) {
         CustomerOrderDto result = customerOrderService.saveAndIndex(orderedProducts);
         return ok().body(result);
     }

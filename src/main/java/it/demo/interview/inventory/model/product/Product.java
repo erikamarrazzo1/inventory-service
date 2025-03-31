@@ -38,7 +38,7 @@ public class Product implements Serializable {
 
     private LocalDateTime createDateTime;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "product_category_id")
     private ProductCategory productCategory;
 

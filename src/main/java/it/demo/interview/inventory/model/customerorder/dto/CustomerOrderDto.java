@@ -22,11 +22,11 @@ public class CustomerOrderDto {
 
     private String status;
 
-    private List<ProductDto> products;
+    private List<CustomerOrderProductDto> products;
 
     @Getter
     @Setter
-    public static class ProductDto {
+    public static class CustomerOrderProductDto {
 
         private Long id;
 

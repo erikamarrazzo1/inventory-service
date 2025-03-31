@@ -3,7 +3,6 @@ package it.demo.interview.inventory.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import it.demo.interview.inventory.controller.customerorder.v1.CustomerOrderController;
 import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
-import it.demo.interview.inventory.model.product.dto.ProductDto;
 import it.demo.interview.inventory.service.CustomerOrderIndexService;
 import it.demo.interview.inventory.service.CustomerOrderService;
 import org.junit.jupiter.api.Test;
@@ -46,7 +45,7 @@ class CustomerOrderControllerTest {
     @Description("Test API to create a customer order from a list of products.")
     void testCreateCustomerOrder() throws Exception {
         CustomerOrderDto mockOrder = new CustomerOrderDto();
-        List<CustomerOrderDto.ProductDto> products = new ArrayList<>();
+        List<CustomerOrderDto.CustomerOrderProductDto> products = new ArrayList<>();
         Mockito.when(customerOrderService.saveAndIndex(any())).thenReturn(mockOrder);
 
         mockMvc.perform(MockMvcRequestBuilders.post(CUSTOMER_ORDERS_BASE_PATH)

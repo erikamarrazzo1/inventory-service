@@ -5,7 +5,6 @@ import it.demo.interview.inventory.event.producer.CustomerOrderEventProducer;
 import it.demo.interview.inventory.model.customerorder.CustomerOrder;
 import it.demo.interview.inventory.model.customerorder.dto.CustomerOrderDto;
 import it.demo.interview.inventory.model.customerorder.mapper.CustomerOrderMapper;
-import it.demo.interview.inventory.model.product.dto.ProductDto;
 import it.demo.interview.inventory.repository.CustomerOrderRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -35,19 +34,21 @@ public class CustomerOrderService {
         this.customerOrderEventProducer = customerOrderEventProducer;
     }
 
-    public CustomerOrder create(List<CustomerOrderDto.ProductDto> orderedProducts) {
+    public CustomerOrder create(List<CustomerOrderDto.CustomerOrderProductDto> orderedProducts) {
         log.info("Creating new customer order...");
         CustomerOrder customerOrder = customerOrderMapper.createCustomerOrderEntity(orderedProducts);
         customerOrder = createOrUpdateCustomerOrder(customerOrder);
         return customerOrder;
     }
 
+    @Transactional
     public CustomerOrderDto update(String orderNumber, CustomerOrderDto customerOrderDto) {
         log.info("Updating customer order with order number: {}...", customerOrderDto.getOrderNumber());
         Optional<CustomerOrder> customerOrder = customerOrderRepository.findByOrderNumber(orderNumber);
         Assert.isTrue(customerOrder.isPresent(), "Customer order not found.");
         CustomerOrder customerOrderUpdate = customerOrderMapper.partialUpdate(customerOrderDto, customerOrder.get());
         customerOrderUpdate = createOrUpdateCustomerOrder(customerOrderUpdate);
+        customerOrderIndexService.indexOrder(customerOrderUpdate);
         return customerOrderMapper.toDto(customerOrderUpdate);
     }
 
@@ -65,7 +66,7 @@ public class CustomerOrderService {
     }
 
     @Transactional
-    public CustomerOrderDto saveAndIndex(List<CustomerOrderDto.ProductDto> orderedProducts) {
+    public CustomerOrderDto saveAndIndex(List<CustomerOrderDto.CustomerOrderProductDto> orderedProducts) {
         log.info("Saving request of a customer order...");
 
         // save the customer order

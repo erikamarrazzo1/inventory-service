@@ -1,5 +1,5 @@
-id,name,description
-1,dresses,
-2,jackets,
-3,t-shirts,
-4,bags,
+name,description
+dresses,category dresses
+jackets,category dresses
+t-shirts,category t-shirts
+bags,category bags

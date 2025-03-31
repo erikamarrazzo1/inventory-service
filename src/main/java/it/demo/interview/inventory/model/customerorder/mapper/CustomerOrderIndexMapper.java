@@ -20,7 +20,7 @@ public class CustomerOrderIndexMapper {
         customerOrderIndex.setCreateDate(LocalDate.from(customerOrder.getCreateDateTime()));
         customerOrderIndex.setTotalProductsQuantity(customerOrder.getTotalProductsQuantity());
         customerOrderIndex.setTotalAmount(customerOrder.getTotalAmount());
-        customerOrderIndex.setStatus(customerOrder.getStatus().name());
+        customerOrderIndex.setStatus(customerOrder.getStatus().toString());
 
         List<CustomerOrderIndex.ProductIndex> productIndexes = toProductsIndex(customerOrder);
 
@@ -36,18 +36,18 @@ public class CustomerOrderIndexMapper {
         customerOrderDto.setTotalAmount(index.getTotalAmount());
         customerOrderDto.setStatus(index.getStatus());
 
-        List<CustomerOrderDto.ProductDto> productDtos = new ArrayList<>();
+        List<CustomerOrderDto.CustomerOrderProductDto> customerOrderProductDtos = new ArrayList<>();
         for (CustomerOrderIndex.ProductIndex productIndex : index.getProducts()) {
-            CustomerOrderDto.ProductDto productDto = new CustomerOrderDto.ProductDto();
-            productDto.setId(productIndex.getId());
-            productDto.setName(productIndex.getName());
-            productDto.setTotalAmount(productIndex.getTotalAmount());
-            productDto.setProductNumber(productIndex.getProductNumber());
-            productDto.setOrderedQuantity(productIndex.getOrderedProductsQuantity());
-            productDtos.add(productDto);
+            CustomerOrderDto.CustomerOrderProductDto customerOrderProductDto = new CustomerOrderDto.CustomerOrderProductDto();
+            customerOrderProductDto.setId(productIndex.getId());
+            customerOrderProductDto.setName(productIndex.getName());
+            customerOrderProductDto.setTotalAmount(productIndex.getTotalAmount());
+            customerOrderProductDto.setProductNumber(productIndex.getProductNumber());
+            customerOrderProductDto.setOrderedQuantity(productIndex.getOrderedProductsQuantity());
+            customerOrderProductDtos.add(customerOrderProductDto);
         }
 
-        customerOrderDto.setProducts(productDtos);
+        customerOrderDto.setProducts(customerOrderProductDtos);
         return customerOrderDto;
     }
 

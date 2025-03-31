@@ -42,7 +42,7 @@ public class CustomerOrder implements Serializable {
     @Enumerated(EnumType.STRING)
     private CustomerOrderStatus status;
 
-    @OneToMany(mappedBy = "customerOrder", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "customerOrder", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<CustomerOrderProduct> customerOrderProducts;
 
 }
